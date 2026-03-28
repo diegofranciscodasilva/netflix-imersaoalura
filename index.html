@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="X-UA-Compatible" content="IE=7">
+    <meta name="description" content="Projeto imersão front-end com IA na Alura">
+    <meta name="keywords" content="Desenvolvimento web, front-end, projeto clone netflix, IA, Alura">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <title>Netflix Clone</title>
+</head>
+
+<body>
+    <main>
+        <header>
+            <div class="header-logo">
+                <svg width="150" height="60" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg"
+                    aria-label="Logo Netflix">
+                    <title>Netflix</title>
+                    <text x="10" y="50" font-size="44" font-weight="bold" fill="#e50914"
+                        font-family="Arial, sans-serif">NETFLIX</text>
+                </svg>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar entre dark mode e light mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <div class="header-content">
+                <h1>Quem está assistindo?</h1>
+                <p>Seleciona um perfil para continuar no Netflix</p>
+            </div>
+        </header>
+
+        <section class="profiles" aria-label="Perfis de usuário">
+            <a href="./catalogo/catalogo.html" class="profile" aria-label="Selecionar Perfil 1"
+                data-profile-name="Diego" data-profile-image="./assets/images/face.png">
+                <figure>
+                    <img src="./assets/images/face.png" alt="Avatar do Perfil 1">
+                    <figcaption>Diego</figcaption>
+                </figure>
+            </a>
+
+            <a href="./catalogo/catalogo.html" class="profile" aria-label="Selecionar Perfil 2"
+                data-profile-name="Andreza" data-profile-image="./assets/images/woman.png">
+                <figure>
+                    <img src="./assets/images/woman.png" alt="Avatar do Perfil 2">
+                    <figcaption>Andreza</figcaption>
+                </figure>
+            </a>
+            <a href="./catalogo/catalogo.html" class="profile" aria-label="Selecionar Perfil 3"
+                data-profile-name="Diego" data-profile-image="./assets/images/bone.png">
+                <figure>
+                    <img src="./assets/images/bone.png" alt="Avatar do Perfil 3">
+                    <figcaption>Diego</figcaption>
+                </figure>
+            </a>
+
+            <a href="./catalogo/catalogo.html" class="profile" aria-label="Selecionar Perfil 4"
+                data-profile-name="Andreza" data-profile-image="./assets/images/princess.png">
+                <figure>
+                    <img src="./assets/images/princess.png" alt="Avatar do Perfil 4">
+                    <figcaption>Andreza</figcaption>
+                </figure>
+            </a>
+        </section>
+        <section class="movies" aria-label="Filmes em destaque">
+            <h2>Filmes e Séries em Destaque</h2>
+            <ul class="movies-list">
+                <li>
+                    <article class="movie-card">
+                        <figure>
+                            <img src="./assets/images/strangerthings.jpg"
+                                alt="Capa do filme Stranger Things - série com efeitos sobrenaturais nos anos 80">
+                            <figcaption>
+                                <h3>Stranger Things</h3>
+                                <p class="movie-rating">⭐ 8.7/10</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+                <li>
+                    <article class="movie-card">
+                        <figure>
+                            <img src="./assets/images/thecrown.png"
+                                alt="Capa do filme The Crown - série dramática sobre a família real britânica">
+                            <figcaption>
+                                <h3>The Crown</h3>
+                                <p class="movie-rating">⭐ 8.5/10</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+                <li>
+                    <article class="movie-card">
+                        <figure>
+                            <img src="./assets/images/breakingbad.jpg"
+                                alt="Capa do filme Breaking Bad - série de drama criminal e suspense">
+                            <figcaption>
+                                <h3>Breaking Bad</h3>
+                                <p class="movie-rating">⭐ 9.5/10</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+                <li>
+                    <article class="movie-card">
+                        <figure>
+                            <img src="./assets/images/thewitcher.jpg"
+                                alt="Capa do filme The Witcher - série de fantasia e ação medieval">
+                            <figcaption>
+                                <h3>The Witcher</h3>
+                                <p class="movie-rating">⭐ 8.3/10</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+                <li>
+                    <article class="movie-card">
+                        <figure>
+                            <img src="./assets/images/thebridgerton.jpg"
+                                alt="Capa do filme Bridgerton - série romântica histórica da época regencial">
+                            <figcaption>
+                                <h3>Bridgerton</h3>
+                                <p class="movie-rating">⭐ 8.2/10</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+                <li>
+                    <article class="movie-card">
+                        <figure>
+                            <img src="./assets/images/dark.jpg"
+                                alt="Capa do filme Dark - série thriller de ficção científica e mistério">
+                            <figcaption>
+                                <h3>Dark</h3>
+                                <p class="movie-rating">⭐ 8.9/10</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+                <li>
+                    <article class="movie-card">
+                        <figure>
+                            <img src="./assets/images/matrix.jpg"
+                                alt="Capa do filme Matrix - série thriller de ficção científica e mistério">
+                            <figcaption>
+                                <h3>Matrix</h3>
+                                <p class="movie-rating">⭐ 8.2/10</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+                <li>
+                    <article class="movie-card">
+                        <figure>
+                            <img src="./assets/images/dune.jpeg"
+                                alt="Capa do filme Duna - ficção científica, mistério, política, aventura e fantasia">
+                            <figcaption>
+                                <h3>Duna</h3>
+                                <p class="movie-rating">⭐ 8.9/10</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script src="./assets/js/script.js"></script>
+</body>
+
+</html>

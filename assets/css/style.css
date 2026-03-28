@@ -1,0 +1,534 @@
+/* ========================================
+   VARIÁVEIS CSS - Define as cores reutilizáveis da Netflix
+   ======================================== */
+:root {
+    /* Cor de fundo principal escura (cinza bem escuro) */
+    --bg: #141414;
+    /* Cor de fundo mais escura ainda para contraste (quase preto) */
+    --bg-dark: #0f0f0f;
+    /* Cor do texto principal (cinza claro para ler bem no escuro) */
+    --text: #e5e5e5;
+    /* Cor do texto secundário (cinza mais apagado) */
+    --text-muted: #8f8f8f;
+    /* Cor vermelha Netflix (usada em hover/destaque) */
+    --accent: #e50914;
+    /* Cor para cards (não está sendo usada, mas reservada) */
+    --card: #1f1f1f;
+}
+
+/* ========================================
+   MODO LIGHT - Sobrescreve as cores para tema claro
+   ======================================== */
+body.light-mode {
+    --bg: #f5f5f5;
+    --bg-dark: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #666666;
+    --card: #e8e8e8;
+}
+
+/* ========================================
+   RESET GLOBAL - Aplica padrão em todos elementos
+   ======================================== */
+* {
+    /* Faz a borda ficar dentro do elemento, não somar ao tamanho */
+    box-sizing: border-box;
+}
+
+/* ========================================
+   ESTILO DO CORPO DA PÁGINA
+   ======================================== */
+body {
+    /* Remove espaçamento padrão do navegador */
+    margin: 0;
+    /* Faz o body ocupar no mínimo 100% da altura da tela */
+    min-height: 100vh;
+    /* Define a fonte padrão para toda página (Roboto da Google) */
+    font-family: "Roboto", "Helvetica", Arial, sans-serif;
+    /* Cria um fundo com gradiente radial (leve brilho no topo) */
+    background: radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.04), transparent 45%),
+        /* Gradiente linear diagonal de cima-esquerda para baixo-direita (dá profundidade) */
+        linear-gradient(135deg, #141414 0%, #0f0f0f 100%);
+    /* Define cor padrão do texto em toda página */
+    color: var(--text);
+    /* Transition suave para mudanças de cor e fundo */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========================================
+   ESTILO DO CORPO EM MODO LIGHT
+   ======================================== */
+body.light-mode {
+    /* Fundo gradiente em tons claros para light mode */
+    background: radial-gradient(circle at 40% 20%, rgba(0, 0, 0, 0.05), transparent 45%),
+        linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+}
+
+/* ========================================
+   ESTILO DO CONTAINER PRINCIPAL
+   ======================================== */
+main {
+    /* Largura máxima de 1100px, ou 90% da tela se menor (responsivo) */
+    width: min(1100px, 90vw);
+    /* Centraliza o main horizontalmente */
+    margin: 0 auto;
+    /* Espaçamento interno vertical (topo e rodapé) */
+    padding: 3rem 0 4rem;
+}
+
+/* ========================================
+   ESTILO DO CABEÇALHO (header do main)
+   ======================================== */
+header {
+    /* Posicionamento relativo para permitir absolute no botão */
+    position: relative;
+    /* Centraliza todo conteúdo do header */
+    text-align: center;
+    /* Espaçamento abaixo do header */
+    margin-bottom: 2rem;
+}
+
+/* ========================================
+   ESTILO DO LOGO DA NETFLIX
+   ======================================== */
+.header-logo {
+    /* Espaçamento abaixo do logo */
+    margin-bottom: 1.5rem;
+    /* Alinha o logo no centro */
+    display: flex;
+    justify-content: center;
+}
+
+.header-logo svg {
+    /* Responsividade do logo */
+    width: 150px;
+    height: auto;
+}
+
+/* ========================================
+   ESTILO DO CONTEÚDO DO HEADER
+   ======================================== */
+.header-content {
+    /* Garante que o conteúdo fica abaixo do botão */
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   STYLE DO TÍTULO H1 NO HEADER
+   ======================================== */
+header h1 {
+    /* Remove margem padrão do h1 */
+    margin: 0;
+    /* Tamanho responsivo: mín 1.8rem, dinâmico 2.8vw, máx 3rem */
+    font-size: clamp(1.8rem, 2.8vw, 3rem);
+    /* Espaço entre letras para look premium */
+    letter-spacing: 0.04em;
+}
+
+/* ========================================
+   BOTÃO DE ALTERNAR TEMA (Dark/Light Mode)
+   ======================================== */
+.theme-toggle {
+    /* Posicionamento absoluto no canto superior direito */
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    /* Remove padrão do botão */
+    background: none;
+    border: none;
+    /* Cursor de pointer para indicar interação */
+    cursor: pointer;
+    /* Tamanho do botão */
+    width: 50px;
+    height: 50px;
+    /* Flex para centralizar o ícone */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Cor do texto (emoji) */
+    font-size: 1.5rem;
+    /* Borda sutil */
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+    /* Transition suave para mudanças de cor e tamanho */
+    transition: all 0.3s ease;
+    /* Padding para evitar cliques acidentais nas bordas */
+    padding: 0;
+    /* Z-index para ficar acima do conteúdo */
+    z-index: 10;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+    /* Aumenta tamanho no hover */
+    transform: scale(1.1);
+    /* Muda cor da borda para destaque */
+    border-color: var(--accent);
+    /* Remove borda padrão do navegador */
+    outline: none;
+}
+
+.theme-toggle:active {
+    /* Efeito de clique */
+    transform: scale(0.95);
+}
+
+/* ========================================
+   ESTILO DO PARÁGRAFO DESCRITIVO NO HEADER
+   ======================================== */
+header p {
+    /* Usa a cor secundária (cinza apagado) */
+    color: var(--text-muted);
+    /* Espaçamento acima do parágrafo */
+    margin-top: 0.5rem;
+    /* Tamanho da fonte do texto descritivo */
+    font-size: 1rem;
+}
+
+/* ========================================
+   ESTILO DO CONTAINER DE PERFIS (grid layout)
+   ======================================== */
+.profiles {
+    /* Ativa grid (layout em linhas/colunas) */
+    display: grid;
+    /* Espaço de 1rem entre cada perfil (horizontal e vertical) */
+    gap: 1rem;
+    /* Cria colunas automáticas: min 150px, quebra em múltiplas se sobrar espaço */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    /* Alinha todos os itens no centro verticalmente */
+    align-items: center;
+}
+
+/* ========================================
+   ESTILO DE CADA CARD DO PERFIL
+   ======================================== */
+.profile {
+    /* Gradiente do topo (mais claro) para baixo (mais escuro) - depth visual */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.3));
+    /* Borda sutil cinza para separar do fundo */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    /* Bordas arredondadas para look moderno */
+    border-radius: 12px;
+    /* Esconde conteúdo que passar da borda */
+    overflow: hidden;
+    /* Muda cursor para pointer (indica que é clicável) */
+    cursor: pointer;
+    /* Suaviza as transições de transform, shadow e border-color */
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    /* Sombra para dar profundidade ao card */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    text-decoration: none;
+}
+
+/* ========================================
+   HOVER E FOCUS DO CARD DO PERFIL
+   ======================================== */
+.profile:focus-visible,
+.profile:hover {
+    /* Move o card para cima em 8px quando hover/focus */
+    transform: translateY(-8px);
+    /* Aumenta a sombra para dar efeito de elevação */
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+    /* A borda vira vermelha Netflix quando hovering */
+    border-color: var(--accent);
+    /* Remove borda de focus padrão do navegador */
+    outline: none;
+}
+
+/* ========================================
+   ESTILO DO FIGURA (container da imagem)
+   ======================================== */
+.profile figure {
+    /* Remove margem padrão do figure */
+    margin: 0;
+    /* Remove padding para ficar no tamanho da imagem */
+    padding: 1rem;
+    /* Centraliza conteúdo da figura */
+    text-align: center;
+}
+
+/* ========================================
+   ESTILO DA IMAGEM DO PERFIL
+   ======================================== */
+.profile img {
+    /* Imagem ocupa 100% da largura disponível */
+    width: 100%;
+    /* Altura automática para manter proporção */
+    height: auto;
+    /* Bordas arredondadas na imagem */
+    border-radius: 8px;
+}
+
+/* ========================================
+   ESTILO DO NOME DO PERFIL (figcaption)
+   ======================================== */
+.profile figcaption {
+    /* Espaçamento acima do nome */
+    margin-top: 0.75rem;
+    /* Usa cor clara para o nome */
+    color: var(--text);
+    /* Texto em negrito para destaque */
+    font-weight: 700;
+    /* Espaço entre letras */
+    letter-spacing: 0.03em;
+}
+
+/* ========================================
+   SEÇÃO DE FILMES - Container para lista de filmes
+   ======================================== */
+.movies {
+    /* Espaçamento acima da seção (separa de seção anterior) */
+    margin-top: 4rem;
+}
+
+.movies h2 {
+    /* Remove margem padrão */
+    margin: 0 0 1.5rem 0;
+    /* Tamanho responsivo do título */
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    /* Letra espaçada para look premium Netflix */
+    letter-spacing: 0.02em;
+}
+
+/* ========================================
+   LISTA DE FILMES - Grid responsivo (todas telas)
+   ======================================== */
+.movies-list {
+    /* Remove bullets e margem padrão da lista */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    /* Usa CSS Grid para coluna responsiva automática */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ========================================
+   ITEM DA LISTA - Cada filme (auto-fit)
+   ======================================== */
+.movies-list li {
+    /* Altura automática baseada na aspect ratio da imagem */
+    height: auto;
+}
+
+
+/* ========================================
+   CARD DE FILME - Estilo individual do filme
+   ======================================== */
+.movie-card {
+    /* Altura 100% para aproveitar espaço do li */
+    height: 100%;
+    /* Gradiente semelhante aos perfis */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.3));
+    /* Borda sutil */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    /* Bordas arredondadas */
+    border-radius: 12px;
+    /* Esconde overflow */
+    overflow: hidden;
+    /* Muda cursor para pointer */
+    cursor: pointer;
+    /* Anima transições suavemente */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    /* Sombra inicial */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.movie-card:focus-visible,
+.movie-card:hover {
+    /* Eleva o card para cima */
+    transform: translateY(-10px) scale(1.05);
+    /* Aumenta sombra */
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    /* Borda fica vermelha Netflix */
+    border-color: var(--accent);
+}
+
+/* ========================================
+   FIGURE DO FILME - Container da imagem
+   ======================================== */
+.movie-card figure {
+    /* Remove margem padrão */
+    margin: 0;
+    padding: 0;
+    /* Altura 100% para fill do card */
+    height: 100%;
+    /* Display flex para organizar imagem e caption */
+    display: flex;
+    /* Coloca conteúdo em coluna (imagem em cima, texto embaixo) */
+    flex-direction: column;
+    /* Esconde o overflow quando imagem cresce no hover */
+    overflow: hidden;
+}
+
+/* ========================================
+   IMAGEM DO FILME - Capa do filme
+   ======================================== */
+.movie-card img {
+    /* Ocupa 100% da largura disponível */
+    width: 100%;
+    /* Altura automática mantém proporção */
+    height: auto;
+    /* Proporção fixa 2:3 (padrão de posters de filme) */
+    aspect-ratio: 2/3;
+    /* Objeto-fit faz a imagem preencher sem distorcer */
+    object-fit: cover;
+    /* Suaviza transição de escala */
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover img {
+    /* Zoom na imagem quando hover no card */
+    transform: scale(1.08);
+}
+
+/* ========================================
+   FIGCAPTION DO FILME - Título e avaliação
+   ======================================== */
+.movie-card figcaption {
+    /* Tira margem padrão */
+    margin: 0;
+    /* Padding para espaçamento interno */
+    padding: 1rem;
+    /* Cor clara do texto */
+    color: var(--text);
+    /* Flex grows para preencher espaço */
+    flex: 1;
+    /* Display flex para alinhar itens */
+    display: flex;
+    /* Organiza em coluna */
+    flex-direction: column;
+    /* Justifica conteúdo no fim */
+    justify-content: flex-end;
+}
+
+.movie-card h3 {
+    /* Remove margem padrão */
+    margin: 0 0 0.5rem 0;
+    /* Fonte do título */
+    font-size: 1.1rem;
+    /* Negrito para destaque */
+    font-weight: 700;
+    /* Letra espaçada */
+    letter-spacing: 0.02em;
+}
+
+/* ========================================
+   AVALIAÇÃO DO FILME - Rating de stars
+   ======================================== */
+.movie-rating {
+    /* Remove margem padrão */
+    margin: 0;
+    /* Cor secundária para avaliação */
+    color: var(--text-muted);
+    /* Fonte menor */
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   MEDIA QUERY - Telas médias (tablets/celulares)
+   Até 640px de largura
+   ======================================== */
+@media (max-width: 640px) {
+
+    /* Reduz padding vertical em telas menores */
+    main {
+        padding: 2rem 0 3rem;
+    }
+
+    /* Logo responsivo em telas pequenas */
+    .header-logo svg {
+        width: 120px;
+    }
+
+    /* Botão responsivo em telas pequenas */
+    .theme-toggle {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+        top: 0.5rem;
+        right: 0.5rem;
+    }
+
+    /* Muda grid para apenas 2 colunas */
+    .profiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Filmes em 2 colunas em smarts/tablets */
+    .movies-list {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+        gap: 1rem;
+    }
+
+    .movies-list li {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .profiles {
+        grid-template-columns: 1fr;
+    }
+
+    /* Filmes em 1 coluna em celulares */
+    .movies-list li {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   TELAS MAIORES (desktop grande)
+   ======================================== */
+@media (min-width: 1100px) {
+    main {
+        width: 1000px;
+        padding: 4rem 0 5rem;
+    }
+
+    .profiles {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .movies-list {
+        grid-template-columns: repeat(4, minmax(180px, 1fr));
+        gap: 1.75rem;
+    }
+
+    .movies-list li {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+    main {
+        width: min(100%, 90vw);
+        padding: 3.5rem 0 4rem;
+    }
+
+    .profiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .movies-list {
+        grid-template-columns: repeat(3, minmax(160px, 1fr));
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    header h1 {
+        font-size: clamp(1.6rem, 4vw, 2.2rem);
+    }
+
+    .movie-card figcaption {
+        padding: 0.75rem;
+    }
+}
